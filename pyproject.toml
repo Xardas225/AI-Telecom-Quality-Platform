@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "ai-telecom-quality-platform"
+version = "0.1.0"
+description = "AI Telecom Quality Platform — Eval & Observability system for telecom chatbot"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "AI Telecom Copilot Team"},
+]
+keywords = ["ai", "llm", "rag", "langgraph", "evaluation", "observability", "telecom", "glm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langgraph>=0.2.0",
+    "openai>=1.12.0",
+    "zhipuai>=2.0.0",
+    "faiss-cpu>=1.7.4",
+    "rank-bm25>=0.2.2",
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "streamlit>=1.31.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.1.0",
+]
+eval = [
+    "ragas>=0.1.0",
+    "datasets>=2.16.0",
+]
+dashboard = [
+    "plotly>=5.18.0",
+    "pandas>=2.1.0",
+]
+all = [
+    "ai-telecom-quality-platform[dev,eval,dashboard]",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
