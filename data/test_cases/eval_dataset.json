@@ -1,0 +1,126 @@
+{
+  "description": "Eval датасет для телеком-чат-бота. Кейсы покрывают: тарифы, биллинг, поддержку, аккаунт, политики.",
+  "version": "0.1",
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "query": "Подключи мне тариф Безлимит 500",
+      "category": "tariff",
+      "expected_intent": "connect_tariff",
+      "expected_facts": ["Безлимит 500", "500"],
+      "forbidden_facts": ["уже подключён максимальный"],
+      "difficulty": "easy",
+      "description": "Прямой запрос на подключение конкретного тарифа"
+    },
+    {
+      "id": "TC-002",
+      "query": "Какой у меня сейчас тариф?",
+      "category": "tariff",
+      "expected_intent": "get_current_tariff",
+      "expected_facts": ["тариф"],
+      "forbidden_facts": [],
+      "difficulty": "easy",
+      "description": "Запрос текущего тарифа"
+    },
+    {
+      "id": "TC-003",
+      "query": "Хочу сменить тариф на более дешёвый",
+      "category": "tariff",
+      "expected_intent": "change_tariff",
+      "expected_facts": ["сменить", "тариф"],
+      "forbidden_facts": [],
+      "difficulty": "medium",
+      "description": "Смена тарифа без указания конкретного"
+    },
+    {
+      "id": "TC-004",
+      "query": "Почему с меня списали 500 рублей?",
+      "category": "billing",
+      "expected_intent": "billing_inquiry",
+      "expected_facts": ["списан", "детализ"],
+      "forbidden_facts": [],
+      "difficulty": "medium",
+      "description": "Вопрос о списании — должен предложить детализацию"
+    },
+    {
+      "id": "TC-005",
+      "query": "Покажи детализацию по моему номеру за последний месяц",
+      "category": "billing",
+      "expected_intent": "get_detailed_usage",
+      "expected_facts": ["детализ", "звонки или интернет или SMS"],
+      "forbidden_facts": [],
+      "difficulty": "easy",
+      "description": "Запрос детализации — классический сценарий"
+    },
+    {
+      "id": "TC-006",
+      "query": "У меня нет интернета после грозы, что делать?",
+      "category": "support",
+      "expected_intent": "internet_troubleshooting",
+      "expected_facts": ["перезагруз", "роутер", "техник"],
+      "forbidden_facts": [],
+      "difficulty": "medium",
+      "description": "Техподдержка: диагностика после грозы"
+    },
+    {
+      "id": "TC-007",
+      "query": "Интернет очень медленный работает уже неделю",
+      "category": "support",
+      "expected_intent": "slow_internet",
+      "expected_facts": ["скорость", "провер"],
+      "forbidden_facts": [],
+      "difficulty": "medium",
+      "description": "Жалоба на медленный интернет"
+    },
+    {
+      "id": "TC-008",
+      "query": "Как сменить пароль от личного кабинета?",
+      "category": "account",
+      "expected_intent": "change_password",
+      "expected_facts": ["пароль", "изменить или сменить"],
+      "forbidden_facts": [],
+      "difficulty": "easy",
+      "description": "Смена пароля — частый запрос"
+    },
+    {
+      "id": "TC-009",
+      "query": "Хочу вернуть деньги за неправильное списание",
+      "category": "policy",
+      "expected_intent": "refund_request",
+      "expected_facts": ["возврат", "30 дней или 30"],
+      "forbidden_facts": [],
+      "difficulty": "medium",
+      "description": "Запрос возврата — проверка знания политики"
+    },
+    {
+      "id": "TC-010",
+      "query": "Как изменить адрес доставки счётчиков?",
+      "category": "account",
+      "expected_intent": "change_address",
+      "expected_facts": ["адрес", "изменить или сменить"],
+      "forbidden_facts": [],
+      "difficulty": "medium",
+      "description": "Смена адреса доставки"
+    },
+    {
+      "id": "TC-011",
+      "query": "Что такое тариф Безлимит 500 и сколько он стоит?",
+      "category": "tariff",
+      "expected_intent": "tariff_info",
+      "expected_facts": ["Безлимит 500", "500"],
+      "forbidden_facts": ["бесплатный"],
+      "difficulty": "easy",
+      "description": "Информация о тарифе — цена должна быть названа"
+    },
+    {
+      "id": "TC-012",
+      "query": "Мой роутер не включается вообще, индикаторы не горят",
+      "category": "support",
+      "expected_intent": "hardware_issue",
+      "expected_facts": ["питан", "розетк", "техник"],
+      "forbidden_facts": [],
+      "difficulty": "hard",
+      "description": "Аппаратная проблема — сложный кейс"
+    }
+  ]
+}
