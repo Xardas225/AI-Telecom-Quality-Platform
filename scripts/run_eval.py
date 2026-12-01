@@ -1,27 +1,32 @@
-"""Runner для eval graph (unbuffered output)."""
+"""
+Runner для Eval Graph v2 (unbuffered output + метрики).
+
+Запуск:
+    python -u scripts/run_eval.py
+"""
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.evaluation.eval_graph import run_eval
+from src.evaluation.metrics import summarize_results
+
 
 if __name__ == "__main__":
-    start = __import__("time").time()
+    start = time.time()
+
+    print("Running eval (judge v2)...")
     results = run_eval()
-    elapsed = __import__("time").time() - start
 
-    passed = sum(1 for r in results if r and r.get("verdict") == "passed")
-    partial = sum(1 for r in results if r and r.get("verdict") == "partial")
-    failed = sum(1 for r in results if r and r.get("verdict") == "failed")
+    elapsed = time.time() - start
 
-    print("\n" + "=" * 50)
-    print(f"TOTAL: {passed} passed / {partial} partial / {failed} failed")
-    print(f"Rate: {(passed+partial)*100//len(results)}% | Time: {elapsed:.0f}s")
-    print(f"Eval cost: ~Y{len(results)*0.001:.3f}")
+    # Агрегированные метрики
+    summary = summarize_results(results)
 
-    print("\nERROR DIAGNOSES:")
-    for r in results:
-        if r and r.get("verdict") == "failed" and r.get("debug_analysis"):
-            da = r["debug_analysis"]
-            print(f"  {r['test_case']['id']}: [{da['error_type']}] {da['root_cause'][:70]}")
+    # Красивый отчёт
+    print()
+    print(summary.summary_text)
+
+    print(f"\nВремя: {elapsed:.0f}с | Кейсов: {summary.total_cases}")

@@ -151,32 +151,29 @@ def _call_judge(prompt: str) -> JudgeScores:
 
 
 def llm_judge(state: EvalState) -> dict:
-    """НОДА 4: LLM-as-Judge — GLM оценивает ответ бота."""
+    """НОДА 4: LLM-as-Judge v2 — GLM с rubric + few-shot + forbidden facts."""
+    from src.evaluation.judge_v2 import judge_response
+
     tc = state["test_case"]
     bot_resp = state.get("bot_response", {})
     rag_check = state.get("rag_check", {})
 
     query = tc["query"]
     answer = bot_resp.get("answer", "")
-    expected_facts = ", ".join(tc.get("expected_facts", []))
-    context = "\n".join(rag_check.get("expected_context", [])[:2])
+    expected_facts = tc.get("expected_facts", [])
+    forbidden_facts = tc.get("forbidden_facts", [])
+    kb_context = "\n".join(rag_check.get("expected_context", [])[:2])
 
-    prompt = f"""Ты — строгий оценщик качества чат-бота телеком-оператора.
+    # Judge v2: rubric + few-shot калибровка + галлюцинации
+    scores = judge_response(
+        query=query,
+        answer=answer,
+        expected_facts=expected_facts,
+        forbidden_facts=forbidden_facts,
+        kb_context=kb_context,
+    )
 
-ЗАПРОС ПОЛЬЗОВАТЕЛЯ: {query}
-
-ОТВЕТ БОТА: {answer}
-
-ОЖИДАЕМЫЕ ФАКТЫ (должны быть в ответе): {expected_facts}
-
-КОНТЕКСТ ИЗ БАЗЫ ЗНАНИЙ (правильная информация):
-{context}
-
-Оцени ответ по критериям (0.0-1.0): correctness, completeness, relevance, tone.
-Ответь СТРОГО в JSON: {{"correctness": 0, "completeness": 0, "relevance": 0, "tone": 0, "overall": 0, "reasoning": "..."}}"""
-
-    scores = _call_judge(prompt)
-    print(f"  [llm_judge] Overall: {scores.overall:.2f}")
+    print(f"  [llm_judge v2] Overall: {scores.overall:.2f} | {scores.reasoning[:60]}")
     return {"judge_scores": scores.model_dump()}
 
 

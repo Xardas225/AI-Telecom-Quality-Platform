@@ -143,7 +143,8 @@ Intent (распознан): {intent}
                     {"role": "user", "content": query},
                 ],
                 temperature=0.7,
-                max_tokens=300,
+                # НЕ ставим max_tokens: GLM internal reasoning + answer
+                # обрезаются вместе → битые ответы
             )
             return response.choices[0].message.content
         except Exception as e:
